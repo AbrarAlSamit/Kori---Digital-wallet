@@ -1,0 +1,5 @@
+username,password_hash,role
+demo_user,pbkdf2_sha256$600000$EXAMPLE_SALT$EXAMPLE_HASH,USER
+demo_agent,pbkdf2_sha256$600000$EXAMPLE_SALT$EXAMPLE_HASH,AGENT
+demo_admin,pbkdf2_sha256$600000$EXAMPLE_SALT$EXAMPLE_HASH,ADMIN
+ADMIN,pbkdf2_sha256$600000$u6LS836vAccvqvFpwRkfvQ$-Xpch9PTjU1TKvpPhSYRVVUgP8BwfnrKMxL-bfLjWeQ,ADMIN

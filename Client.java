@@ -1,6 +1,6 @@
 import java.io.*;
 
-// This Client file should branch out to different 
+// This Client file should branch out to different
 // types of user [regular, agent]
 // build on the current system or replace
 // Client capabilities:
@@ -9,7 +9,7 @@ import java.io.*;
 // type "password" on terminal to input the password
 // type "register" if you are a new user
 // type "login" if already registered
-// type "done" to close 
+// type "done" to close
 
 
 // Next steps:
@@ -18,6 +18,7 @@ import java.io.*;
 // regular users should be able to "send money" between each other
 // maybe make a third type: admin? They will be able to "create" money out of
 // thin air; to refill the agents.
+
 
 public class Client{
     public static void main(String[] args){
@@ -48,14 +49,28 @@ public class Client{
                     password = input.readLine();
                 }
                 else if(clientMessage.equals("login")) {
-                    System.out.println(connection.login(username, password));
+                    Role role = connection.login(username, password);
+                    if (role == null) {
+                        System.out.println("Login failed.");
+                    }
+                    else if (role == Role.ADMIN) {
+                        // dispatch to the Admin module
+                        new AdminClient(connection).run(input);
+                    }
+                    else {
+                        // USER / AGENT / UNDEFINED modules are teammates' work;
+                        // the dispatch point is ready, nothing else is built
+                        System.out.println("Logged in as " + role.name()
+                                + ". No module for this role yet.");
+                    }
                 } else if(clientMessage.equals("register")) {
-                    System.out.println(connection.newRegister(username, password));
+                    System.out.println(
+                        connection.newRegister(username, password) ? "SUCCESS" : "FAILED");
                 }
                 else if(clientMessage.equals("done")) {
                     connection.disconnect();
                     break;
-                } 
+                }
 
             }
 
